@@ -349,6 +349,42 @@
       display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
       background: rgba(21, 128, 61, .12); color: var(--good); font-size: 12px; font-weight: 700;
     }
+
+    /* ── Scientific notation lab ── */
+    .sci-digit-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 2px; font-size: clamp(22px, 4vw, 32px); font-weight: 700;
+      font-family: ui-monospace, "Cascadia Code", monospace; letter-spacing: .04em;
+      min-height: 52px;
+    }
+    .sci-digit {
+      min-width: 22px; text-align: center; padding: 4px 2px;
+      border-radius: 8px; background: #e0f2fe;
+    }
+    .sci-decimal {
+      color: var(--bad); font-size: 1.4em; font-weight: 900; padding: 0 2px;
+    }
+    .sci-preview {
+      margin-top: 10px; text-align: center; font-size: 1.2em; color: var(--accent); min-height: 1.6em;
+    }
+    .sci-shift-controls {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
+      margin-top: 12px;
+    }
+    .sci-exp-readout {
+      font-weight: 700; color: var(--glow); min-width: 2em; display: inline-block; text-align: center;
+    }
+    .sci-convert-fields, .sci-arith-fields {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center;
+    }
+    .sci-convert-fields label, .sci-arith-fields label {
+      display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 15px;
+    }
+    .sci-convert-fields input, .sci-arith-fields input {
+      width: 88px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+      background: #fff; color: var(--text); font: inherit; font-weight: 700; text-align: center;
+    }
+    .sci-convert-q, .sci-arith-q { text-align: center; font-size: 1.1em; margin: 8px 0 12px; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -358,7 +394,7 @@
     <a class="back" href="../../s3.html#lessons">← S3 Lessons</a>
     <p class="eyebrow">JM24 · Lesson 24</p>
     <h1>Law of Indices</h1>
-    <p class="lead">Interactive tools for powers and binary, plus comics.</p>
+    <p class="lead">Interactive tools for powers, scientific notation, binary, plus comics.</p>
 
     <nav class="tabs" aria-label="Lesson sections">
       <button class="tab active" type="button" data-tab="tools">Interactive Tools</button>
@@ -368,6 +404,7 @@
     <section id="panel-tools" class="mode-panel">
       <div class="subnav" aria-label="Tools">
         <button class="chip active" type="button" data-lab="powers">Powers</button>
+        <button class="chip" type="button" data-lab="scientific">Scientific notation</button>
         <button class="chip" type="button" data-lab="binary">Binary</button>
       </div>
 
@@ -625,6 +662,135 @@
     </section>
       </div>
 
+      <div class="lab" id="lab-scientific">
+        <p class="lead">Write very large or very small numbers as \(a \times 10^{n}\) with \(1 \le a &lt; 10\). Uses the same index laws as the Powers lab — multiply adds indices, divide subtracts.</p>
+
+        <p class="part-title">Part 1 · Standard form</p>
+        <section class="block">
+          <h2>1. What is scientific notation?</h2>
+          <p class="hint">Worksheet §1–10: express ordinary numbers in the form \(a \times 10^{n}\).</p>
+          <div class="step-frame" data-stepper="sci-intro">
+            <button class="nav-btn prev" type="button" aria-label="Previous">←</button>
+            <div class="step-body">
+              <div class="step-panel active" data-step="0">
+                <div class="step-label">Step 1 / 4</div>
+                <p class="step-title">Standard form</p>
+                <p class="step-text">Scientific notation (standard form) writes a number as a coefficient times a power of ten.</p>
+                <p class="step-math">\[ a \times 10^{n}\qquad\text{where}\quad 1 \le a < 10 \]</p>
+              </div>
+              <div class="step-panel" data-step="1">
+                <div class="step-label">Step 2 / 4</div>
+                <p class="step-title">Large numbers → positive \(n\)</p>
+                <div class="step-examples">
+                  <div class="chip-ex">\(102\,000\,000 = 1.02 \times 10^{8}\)</div>
+                  <div class="chip-ex">\(9\,410\,000\,000 = 9.41 \times 10^{9}\)</div>
+                </div>
+                <p class="step-text">Move the decimal point left; count how many places → that is \(n\).</p>
+              </div>
+              <div class="step-panel" data-step="2">
+                <div class="step-label">Step 3 / 4</div>
+                <p class="step-title">Small numbers → negative \(n\)</p>
+                <div class="step-examples">
+                  <div class="chip-ex">\(0.000\,504 = 5.04 \times 10^{-4}\)</div>
+                  <div class="chip-ex">\(0.000\,000\,000\,000\,001\,4 = 1.4 \times 10^{-15}\)</div>
+                </div>
+                <p class="step-text">Move the decimal point right; the count is negative.</p>
+              </div>
+              <div class="step-panel" data-step="3">
+                <div class="step-label">Step 4 / 4</div>
+                <p class="step-title">Why powers of \(10\)?</p>
+                <p class="step-text">Each shift of the decimal is one factor of \(10\). That is exactly the index law you already know: \(10^{m} \times 10^{n} = 10^{m+n}\).</p>
+                <p class="step-math">\[ 2.45 \times 10^{2} \times 10^{6} = 2.45 \times 10^{8} \]</p>
+              </div>
+            </div>
+            <button class="nav-btn next" type="button" aria-label="Next">→</button>
+          </div>
+          <div class="step-dots" data-dots="sci-intro"><span class="on"></span><span></span><span></span><span></span></div>
+        </section>
+
+        <p class="part-title">Part 2 · Move the decimal</p>
+        <section class="block">
+          <h2>2. Convert by shifting the decimal point</h2>
+          <p class="hint" id="sci-shift-target">Convert the number below into standard form.</p>
+          <div class="stage">
+            <div id="sci-shift-display"></div>
+            <p class="sci-preview" id="sci-shift-preview">\(1 \times 10^{0}\)</p>
+          </div>
+          <div class="sci-shift-controls">
+            <button class="btn" type="button" id="sci-shift-left">← shift decimal left</button>
+            <span class="sci-exp-readout" id="sci-shift-power">Power: \(10^{0}\)</span>
+            <button class="btn" type="button" id="sci-shift-right">shift decimal right →</button>
+          </div>
+          <div class="task-box">
+            <h3>Your task</h3>
+            <p class="hint" style="margin:0">Stop when exactly one non-zero digit is before the decimal point (\(1 \le a &lt; 10\)).</p>
+            <div class="count-row">
+              <button class="btn" type="button" id="sci-shift-check">Check</button>
+              <button class="btn" type="button" id="sci-shift-reset">New number</button>
+            </div>
+            <p class="feedback" id="fb-sci-shift">Move the decimal until you have one non-zero digit before the point.</p>
+          </div>
+          <p class="formula formula-locked" id="formula-sci-shift">\[ 1.02 \times 10^{8} \]</p>
+        </section>
+
+        <p class="part-title">Part 3 · Practice</p>
+        <section class="block">
+          <h2>3. Convert both ways</h2>
+          <p class="hint">Random question: ordinary → scientific, or scientific → ordinary (worksheet Q1–10 style).</p>
+          <p class="sci-convert-q" id="sci-convert-q">—</p>
+          <div class="sci-convert-fields" id="sci-convert-fields"></div>
+          <div class="task-box">
+            <div class="count-row">
+              <button class="btn" type="button" id="sci-convert-check">Check</button>
+              <button class="btn" type="button" id="sci-convert-reset">New question</button>
+            </div>
+            <p class="feedback" id="fb-sci-convert">Enter your answer, then Check.</p>
+          </div>
+          <p class="formula formula-locked" id="formula-sci-convert">\[ \text{answer} \]</p>
+        </section>
+
+        <p class="part-title">Part 4 · Multiply &amp; divide</p>
+        <section class="block">
+          <h2>4. Use index laws (worksheet Q11–22)</h2>
+          <p class="hint">Combine coefficients, then add or subtract the indices — same rules as \(x^{m} \times x^{n}\) and \(x^{m} \div x^{n}\).</p>
+          <p class="sci-arith-q" id="sci-arith-q">—</p>
+          <div class="sci-arith-fields">
+            <label>Answer: <input id="sci-arith-a" type="number" step="any"> × 10<sup>n</sup>, n = <input id="sci-arith-n" type="number" step="1"></label>
+          </div>
+          <div class="task-box">
+            <div class="count-row">
+              <button class="btn" type="button" id="sci-arith-check">Check</button>
+              <button class="btn" type="button" id="sci-arith-reset">New question</button>
+            </div>
+            <p class="feedback" id="fb-sci-arith">Multiply: add indices. Divide: subtract indices.</p>
+          </div>
+          <p class="formula formula-locked" id="formula-sci-arith">\[ \text{answer} \]</p>
+        </section>
+
+        <p class="part-title">Part 5 · Compare &amp; order</p>
+        <section class="block" id="sci-sort-wrap">
+          <h2>5. Arrange in order (worksheet Q33–34)</h2>
+          <p class="hint" id="sci-sort-label">Drag into ascending order (smallest → largest).</p>
+          <div class="sort-area">
+            <div class="sort-pool" id="sci-sort-pool"></div>
+            <div class="sort-slots-row" id="sci-sort-slots">
+              <div class="sort-slot-wrap"><span class="sort-slot-label">1st</span><div class="sort-slot" data-slot="0"></div></div>
+              <div class="sort-slot-wrap"><span class="sort-slot-label">2nd</span><div class="sort-slot" data-slot="1"></div></div>
+              <div class="sort-slot-wrap"><span class="sort-slot-label">3rd</span><div class="sort-slot" data-slot="2"></div></div>
+              <div class="sort-slot-wrap"><span class="sort-slot-label">4th</span><div class="sort-slot" data-slot="3"></div></div>
+            </div>
+          </div>
+          <div class="task-box">
+            <div class="count-row">
+              <button class="btn" type="button" id="sci-sort-check">Check order</button>
+              <button class="btn" type="button" id="sci-sort-reset">New set</button>
+            </div>
+            <p class="feedback" id="fb-sci-sort">Convert mentally to compare, then drag the cards.</p>
+          </div>
+          <p class="formula formula-locked" id="formula-sci-sort">\[ \text{correct order} \]</p>
+        </section>
+      </div>
+
       <div class="lab" id="lab-binary">
         <p class="lead">Base 2 uses powers of \(2\) as place values — the same indices you met in the Powers lab. Flip bits, match targets, and try worksheet-style challenges.</p>
 
@@ -763,6 +929,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="law-of-indices-binary.js?v=20260730-bin8"></script>
+  <script defer src="law-of-indices-scientific.js?v=20260810-sci3"></script>
   <script>
     function renderKatex(root) {
       if (!window.renderMathInElement) return;
@@ -1138,9 +1305,11 @@
       resetQuot();
       resetPow();
       if (window.initBinaryLab) window.initBinaryLab();
+      if (window.initScientificLab) window.initScientificLab();
       const hash = (location.hash || "").replace("#", "");
       if (hash === "comics") showTab("comics");
       else if (hash === "binary") showLab("binary");
+      else if (hash === "scientific") showLab("scientific");
       else if (hash === "powers" || hash === "tools") showLab("powers");
     });
   </script>

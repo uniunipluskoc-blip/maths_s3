@@ -20,6 +20,20 @@
       font-size: 14px; line-height: 1.55; color: var(--text);
     }
     .split-hint { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    #comics-subnav { margin-bottom: 14px; }
+    .comic-figure {
+      margin: 0;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .comic-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -84,16 +98,16 @@
       </div>
     </section>
     <section id="panel-comics" class="jm-panel hidden">
-      <section class="block">
-        <h2>Comics</h2>
-        <p class="hint">Comics for this topic are coming soon.</p>
-      </section>
+      <div class="subnav" id="comics-subnav" aria-label="Comic pages"></div>
+      <div id="comics-stage"></div>
+      <p class="hint">The Triangle Centres Quest — in-centre, circumcentre, centroid, orthocentre. Read each page. No follow-up questions on this tab.</p>
     </section>
   </main>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="../../shared/jm-tabs.js?v=20260730-jm28j"></script>
   <script defer src="triangle-centres-tools.js?v=20260730-no-iso-right-preset"></script>
+  <script defer src="triangle-centres-comics.js?v=20260827-jm28w"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (window.initJmTabs) window.initJmTabs();

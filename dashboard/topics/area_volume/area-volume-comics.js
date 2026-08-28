@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  const COMIC_ASSET_V = "20260730-prejm";
+  const COMIC_ASSET_V = "20260828-hd2";
 
   const COMICS = [
     {

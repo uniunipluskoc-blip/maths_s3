@@ -80,6 +80,20 @@
     .explain-steps { font-size:14px; line-height:1.55; color:var(--text); }
     .explain-steps ol { margin:8px 0 0; padding-left:1.2em; }
     .explain-steps li { margin-bottom:6px; }
+    #comics-subnav { margin-bottom: 14px; }
+    .comic-figure {
+      margin: 0;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .comic-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -164,16 +178,16 @@
     </section>
 
     <section id="panel-comics" class="jm-panel hidden">
-      <section class="block">
-        <h2>Comics</h2>
-        <p class="hint">Comics for this topic are coming soon.</p>
-      </section>
+      <div class="subnav" id="comics-subnav" aria-label="Comic pages"></div>
+      <div id="comics-stage"></div>
+      <p class="hint">The Quadrilaterals Quest — read each page. No follow-up questions on this tab.</p>
     </section>
   </main>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="../../shared/jm-tabs.js?v=20260730-jm29m"></script>
   <script defer src="quadrilaterals-tools.js?v=20260730-jm29m"></script>
+  <script defer src="quadrilaterals-comics.js?v=20260827-jm29ae"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (window.initJmTabs) window.initJmTabs();

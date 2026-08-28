@@ -8,7 +8,7 @@ Interactive math dashboards for five S3 summer topics: **Factorization**, **Ineq
 
 **GitHub Pages:** after Pages is enabled, use:
 
-`https://unipluseducationact-ctrl.github.io/koc-s3-math-dashboard/dashboard/index.html`
+`https://unipluseducationact-ctrl.github.io/math-s3/dashboard/index.html`
 
 ## Structure
 

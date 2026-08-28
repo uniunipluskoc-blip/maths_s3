@@ -556,6 +556,7 @@
       slides: document.getElementById("panel-slides"),
       tools: document.getElementById("panel-tools"),
       game: document.getElementById("panel-game"),
+      comics: document.getElementById("panel-comics"),
       summary: document.getElementById("panel-summary"),
       quiz: document.getElementById("panel-quiz"),
     };
@@ -563,6 +564,12 @@
       tabs.forEach((x) => x.classList.toggle("active", x === t));
       for (const k in panels) if (panels[k]) panels[k].classList.toggle("hidden", k !== t.dataset.tab);
       if (t.dataset.tab === "game" && window.IneqGame) requestAnimationFrame(window.IneqGame.onShow);
+      if (t.dataset.tab === "comics" && window.ComicsMount && !window.__jm26ComicsReady) {
+        window.ComicsMount.init("jm26-comics-root", {
+          intro: "Inequalities I manga — tap a chapter to open the reader.",
+        });
+        window.__jm26ComicsReady = true;
+      }
     }));
   }
 

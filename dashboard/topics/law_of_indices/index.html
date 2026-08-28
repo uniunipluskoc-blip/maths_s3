@@ -6,8 +6,9 @@
   <title>Law of Indices — JM24</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../shared/comics-bridge.css?v=20260828-sel1">
   <style>
     :root {
       --surface: #ffffff;
@@ -405,6 +406,7 @@
       <div class="subnav" aria-label="Tools">
         <button class="chip active" type="button" data-lab="powers">Powers</button>
         <button class="chip" type="button" data-lab="scientific">Scientific notation</button>
+        <button class="chip" type="button" data-lab="sci-walk">Sci walkthrough</button>
         <button class="chip" type="button" data-lab="binary">Binary</button>
       </div>
 
@@ -791,6 +793,11 @@
         </section>
       </div>
 
+      <div class="lab" id="lab-sci-walk">
+        <p class="lead">Guided scientific-notation walkthrough (from the comics lesson) — step through conversion and arithmetic modules. The Scientific notation lab above stays available for practice drills.</p>
+        <div id="sci-walk-root"></div>
+      </div>
+
       <div class="lab" id="lab-binary">
         <p class="lead">Base 2 uses powers of \(2\) as place values — the same indices you met in the Powers lab. Flip bits, match targets, and try worksheet-style challenges.</p>
 
@@ -930,6 +937,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="law-of-indices-binary.js?v=20260730-bin8"></script>
   <script defer src="law-of-indices-scientific.js?v=20260810-sci3"></script>
+  <script src="sci-notation-content.js?v=20260828-sel1"></script>
+  <script src="sci-notation-tool.js?v=20260828-sel1"></script>
   <script>
     function renderKatex(root) {
       if (!window.renderMathInElement) return;
@@ -1283,6 +1292,13 @@
       history.replaceState(null, "", "#" + name);
       const labEl = document.getElementById("lab-" + name);
       if (labEl) renderKatex(labEl);
+      if (name === "sci-walk" && window.SciNotationTool && !window.__sciWalkReady) {
+        const root = document.getElementById("sci-walk-root");
+        if (root) {
+          window.SciNotationTool.init(root);
+          window.__sciWalkReady = true;
+        }
+      }
     }
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1310,6 +1326,7 @@
       if (hash === "comics") showTab("comics");
       else if (hash === "binary") showLab("binary");
       else if (hash === "scientific") showLab("scientific");
+      else if (hash === "sci-walk") showLab("sci-walk");
       else if (hash === "powers" || hash === "tools") showLab("powers");
     });
   </script>

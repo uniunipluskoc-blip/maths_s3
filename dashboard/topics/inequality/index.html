@@ -9,10 +9,17 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="../../shared/topic-shell.css?v=20260725-fixes6">
   <link rel="stylesheet" href="sign-flip-doors.css?v=20260706-quiz2">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/comics-bridge.css?v=20260828-sel1">
   <script defer src="../../shared/deck-touch-nav.js?v=20260725-fixes6"></script>
   <script defer src="../../shared/phone-compact.js?v=20260711-phone"></script>
   <script defer src="../../shared/embed-nav.js?v=20260710-deck-16x9"></script>
-  <script defer src="inequality-tools.js?v=20260725-fixes2"></script>
+  <script src="comics-manifest.js?v=20260828-sel1"></script>
+  <script src="comics-quiz.js?v=20260828-sel1"></script>
+  <script src="../../shared/comics-quiz-utils.js?v=20260828-sel1"></script>
+  <script src="../../shared/comics-reader.js?v=20260828-sel1"></script>
+  <script src="../../shared/comics-mount.js?v=20260828-sel1"></script>
+  <script defer src="inequality-tools.js?v=20260828-sel1"></script>
   <script defer src="inequality-game.js?v=20260706-quiz2"></script>
   <script defer src="sign-flip-doors.js?v=20260706-quiz2"></script>
   <script defer src="inequality-quiz.js?v=20260725-fixes6"></script>
@@ -447,6 +454,7 @@
     <button class="tab active" data-tab="slides">Concept &amp; Formula</button>
     <button class="tab" data-tab="tools">Interactive Tool</button>
     <button class="tab" data-tab="game">Games</button>
+    <button class="tab" data-tab="comics">Comics</button>
     <button class="tab" data-tab="summary">Summary</button>
     <button class="tab" data-tab="quiz">Quiz</button>
   </nav>
@@ -478,6 +486,10 @@
   </section>
 
   <!-- TAB 3: games -->
+  <section id="panel-comics" class="panel hidden">
+    <div id="jm26-comics-root"></div>
+  </section>
+
   <section id="panel-game" class="panel hidden">
     <div class="subnav">
       <button type="button" class="chip active" data-ineq-game="matchup">Match-up Game</button>

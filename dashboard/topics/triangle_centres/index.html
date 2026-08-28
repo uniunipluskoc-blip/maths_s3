@@ -6,9 +6,10 @@
   <title>Special Line and Centres in Triangles — JM28</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../../shared/jm-lesson.css?v=20260730-jm28j">
+  <link rel="stylesheet" href="../../shared/comics-bridge.css?v=20260828-sel1">
   <style>
     body { margin:0; min-height:100vh; color:var(--text); font-family:"Hanken Grotesk",system-ui,sans-serif;
       background:linear-gradient(180deg,#f8fafc,#f1f5f9); user-select:none; }
@@ -34,6 +35,7 @@
       height: auto;
       vertical-align: middle;
     }
+    .comics-mode.hidden, .comics-pane.hidden { display: none; }
   </style>
 </head>
 <body>
@@ -98,19 +100,55 @@
       </div>
     </section>
     <section id="panel-comics" class="jm-panel hidden">
-      <div class="subnav" id="comics-subnav" aria-label="Comic pages"></div>
-      <div id="comics-stage"></div>
-      <p class="hint">The Triangle Centres Quest — in-centre, circumcentre, centroid, orthocentre. Read each page. No follow-up questions on this tab.</p>
+      <div class="subnav" id="comics-mode-nav" aria-label="Comics mode">
+        <button type="button" class="chip active" data-comics-mode="quest">Centre Quest</button>
+        <button type="button" class="chip" data-comics-mode="manga">Manga series</button>
+      </div>
+      <div id="comics-quest" class="comics-pane">
+        <div class="subnav" id="comics-subnav" aria-label="Comic pages"></div>
+        <div id="comics-stage"></div>
+        <p class="hint">The Triangle Centres Quest — in-centre, circumcentre, centroid, orthocentre. Read each page. No follow-up questions on this tab.</p>
+      </div>
+      <div id="comics-manga" class="comics-pane hidden">
+        <div id="jm28-manga-root"></div>
+      </div>
     </section>
   </main>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="comics-manifest.js?v=20260828-sel1"></script>
+  <script src="comics-quiz.js?v=20260828-sel1"></script>
+  <script src="../../shared/comics-quiz-utils.js?v=20260828-sel1"></script>
+  <script src="../../shared/comics-reader.js?v=20260828-sel1"></script>
+  <script src="../../shared/comics-mount.js?v=20260828-sel1"></script>
   <script defer src="../../shared/jm-tabs.js?v=20260730-jm28j"></script>
   <script defer src="triangle-centres-tools.js?v=20260730-no-iso-right-preset"></script>
   <script defer src="triangle-centres-comics.js?v=20260827-jm28w"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (window.initJmTabs) window.initJmTabs();
+
+      var modeNav = document.getElementById("comics-mode-nav");
+      var quest = document.getElementById("comics-quest");
+      var manga = document.getElementById("comics-manga");
+      if (modeNav) {
+        modeNav.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-comics-mode]");
+          if (!btn) return;
+          var mode = btn.getAttribute("data-comics-mode");
+          modeNav.querySelectorAll(".chip").forEach(function (c) {
+            c.classList.toggle("active", c === btn);
+          });
+          quest.classList.toggle("hidden", mode !== "quest");
+          manga.classList.toggle("hidden", mode !== "manga");
+          if (mode === "manga" && window.ComicsMount && !window.__jm28MangaReady) {
+            window.ComicsMount.init("jm28-manga-root", {
+              intro: "Classroom manga — special lines, centres, angle pairs, and similarity.",
+            });
+            window.__jm28MangaReady = true;
+          }
+        });
+      }
     });
   </script>
 </body>
